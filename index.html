@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRISTOPHER NOLAN | Archivo Cinematográfico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@200;400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Superposición de grano de película 70mm -->
+    <div class="film-grain"></div>
+
+    <!-- Barra de navegación estilo visor de cámara -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="rec-dot"></span>
+            <span>NOLAN // ARCHIVE</span>
+        </div>
+        <div class="nav-meta">
+            <span>IMAX 70MM</span>
+            <span class="separator">|</span>
+            <span id="live-clock">00:00:00:00</span>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header class="hero">
+        <div class="imax-frame">
+            <p class="subtitle">LA ARQUITECTURA DEL TIEMPO Y LA MEMORIA</p>
+            <h1 class="main-title">CHRISTOPHER NOLAN</h1>
+            <p class="hero-desc">
+                Narrativas no lineales, efectos prácticos a gran escala y la obsesión por el reloj. 
+                Explora la filmografía de un arquitecto del cine moderno.
+            </p>
+            <div class="hero-controls">
+                <a href="#filmografia" class="btn-primary">EXPLORAR FILMOGRAFÍA</a>
+                <button id="toggle-inversion" class="btn-secondary" title="Invierte el orden cronológico">
+                    INVERTIR ENTROPÍA ⟲
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>DESLIZA PARA DESCENDER</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <!-- Simulador de Dilatación Temporal (Interstellar) -->
+    <section class="time-dilation-banner">
+        <div class="dilation-content">
+            <div class="dilation-info">
+                <span class="tag">RELATIVIDAD // PLANETA MILLER</span>
+                <h3>DILATACIÓN TEMPORAL EN VIVO</h3>
+                <p>1 hora en este archivo equivale a 7 años en la Tierra. Tiempo transcurrido desde que abriste esta página:</p>
+            </div>
+            <div class="dilation-counters">
+                <div class="counter-box">
+                    <span class="counter-label">TIEMPO EN PANTALLA</span>
+                    <span id="local-seconds" class="counter-value">0.0 s</span>
+                </div>
+                <div class="counter-box highlight">
+                    <span class="counter-label">TIEMPO EN LA TIERRA</span>
+                    <span id="earth-time" class="counter-value">0 días, 0 horas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Principal: Filmografía -->
+    <main id="filmografia" class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">CRONOLOGÍA</span>
+                <h2 id="timeline-title">ORDEN CRONOLÓGICO (1998 — 2023)</h2>
+            </div>
+            
+            <!-- Filtros temáticos -->
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">TODAS</button>
+                <button class="filter-btn" data-filter="tiempo">TIEMPO</button>
+                <button class="filter-btn" data-filter="mente">MENTE / MEMORIA</button>
+                <button class="filter-btn" data-filter="historia">HISTORIA / REALISMO</button>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de películas generada por JavaScript -->
+        <div id="movies-grid" class="movies-grid"></div>
+    </main>
+
+    <!-- Modal de Ficha Técnica -->
+    <div id="movie-modal" class="modal hidden">
+        <div class="modal-backdrop" id="modal-close-bg"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <span id="modal-year" class="modal-year">2010</span>
+                <span id="modal-format" class="modal-format">IMAX 70MM</span>
+            </div>
+            <h2 id="modal-title" class="modal-title">INCEPTION</h2>
+            <p id="modal-tagline" class="modal-tagline">"Tu mente es la escena del crimen."</p>
+            
+            <div class="modal-grid">
+                <div class="modal-synopsis">
+                    <h4>SINOPSIS</h4>
+                    <p id="modal-desc"></p>
+                </div>
+                <div class="modal-specs">
+                    <h4>DATOS DE PRODUCCIÓN</h4>
+                    <ul>
+                        <li><strong>COMPOSITOR:</strong> <span id="modal-composer"></span></li>
+                        <li><strong>FOTOGRAFÍA:</strong> <span id="modal-dp"></span></li>
+                        <li><strong>CONCEPTO CLAVE:</strong> <span id="modal-concept"></span></li>
+                        <li><strong>DURACIÓN:</strong> <span id="modal-runtime"></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>ARCHIVO NO OFICIAL // TRIBUTO A LA OBRA DE CHRISTOPHER NOLAN</p>
+        <p class="footer-sub">FILMADO EN IMAX • SIN CGI INNECESARIO</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
